@@ -1,0 +1,25 @@
+{
+  "name": "@farm-game/contracts",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "files": ["abi"],
+  "scripts": {
+    "build": "pnpm run compile && pnpm run export:abi",
+    "compile": "hardhat compile",
+    "deploy:sepolia": "hardhat run scripts/deploy-sepolia.js --network sepolia",
+    "verify:sepolia": "hardhat run scripts/verify-sepolia.js --network sepolia",
+    "export:abi": "node scripts/export-abi.js"
+  },
+  "exports": {
+    "./abi/*.json": "./abi/*.json"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^6.1.0",
+    "dotenv": "^16.4.7",
+    "hardhat": "^2.24.3"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^4.9.6"
+  }
+}

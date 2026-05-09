@@ -1,0 +1,30 @@
+{
+  "name": "@farm-game/game",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "pnpm --filter @farm-game/api-client run generate && tsc -p tsconfig.json --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "pnpm --filter @farm-game/api-client run generate && tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@farm-game/api-client": "workspace:*",
+    "@farm-game/types": "workspace:*",
+    "@tanstack/react-query": "^5.62.9",
+    "axios": "^1.7.9",
+    "phaser": "^3.87.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react-swc": "^3.7.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
+  }
+}

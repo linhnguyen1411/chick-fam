@@ -1,0 +1,28 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  font-family: "Courier New", "Lucida Console", monospace;
+  background: radial-gradient(circle at top, #2f4b22 0%, #1a2f14 45%, #121b0f 100%);
+  color: #f5fff0;
+  image-rendering: pixelated;
+}
+
+body {
+  overflow: hidden;
+}
+
+#game-container {
+  width: 100%;
+  height: 100%;
+}
+
+#game-container canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}

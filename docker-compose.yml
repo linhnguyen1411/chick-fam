@@ -1,0 +1,86 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-farm_game}
+      POSTGRES_USER: ${POSTGRES_USER:-farm}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-farm_secret_change_me}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-farm} -d ${POSTGRES_DB:-farm_game}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  mqtt_broker:
+    image: eclipse-mosquitto:2
+    ports:
+      - "${MQTT_PORT:-1883}:1883"
+      - "${MQTT_WS_PORT:-9001}:9001"
+    volumes:
+      - ./docker/mosquitto/config/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_log:/mosquitto/log
+    healthcheck:
+      test: ["CMD-SHELL", "mosquitto -h localhost -p 1883 -c /mosquitto/config/mosquitto.conf -d || exit 0"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  api:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      mqtt_broker:
+        condition: service_started
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql+asyncpg://farm:farm_secret_change_me@postgres:5432/farm_game}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+      JWT_SECRET: ${JWT_SECRET:-change-me}
+      MQTT_BROKER_URL: ${MQTT_BROKER_URL:-mqtt://mqtt_broker:1883}
+      BLOCKCHAIN_RPC_URL: ${BLOCKCHAIN_RPC_URL:-https://sepolia.infura.io/v3/YOUR_KEY}
+      CONTRACT_ADDRESS_CHICKEN: ${CONTRACT_ADDRESS_CHICKEN:-0x0000000000000000000000000000000000000000}
+      CONTRACT_ADDRESS_FTK: ${CONTRACT_ADDRESS_FTK:-0x0000000000000000000000000000000000000000}
+      PYTHONPATH: /app
+    ports:
+      - "${API_PORT:-8000}:8000"
+    volumes:
+      - ./apps/api:/app
+    working_dir: /app
+    command: uvicorn api.main:app --reload --host 0.0.0.0 --port 8000
+
+  game:
+    image: node:20-alpine
+    depends_on:
+      - api
+    working_dir: /workspace
+    command: sh -c "corepack enable && pnpm --filter @farm-game/game dev --host 0.0.0.0 --port 3000"
+    environment:
+      VITE_API_BASE_URL: http://localhost:8000
+    volumes:
+      - ./:/workspace
+    ports:
+      - "${GAME_PORT:-3000}:3000"
+
+volumes:
+  pgdata:
+  mosquitto_data:
+  mosquitto_log:

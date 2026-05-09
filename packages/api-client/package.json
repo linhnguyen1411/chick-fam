@@ -1,0 +1,25 @@
+{
+  "name": "@farm-game/api-client",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "generate": "pnpm exec openapi --input ./openapi.yaml --output ./src/generated --client axios --useOptions --exportSchemas true",
+    "build": "pnpm run generate && tsc -p tsconfig.json --noEmit",
+    "typecheck": "pnpm run generate && tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "axios": "^1.7.9",
+    "form-data": "^4.0.1"
+  },
+  "devDependencies": {
+    "openapi-typescript-codegen": "^0.29.0",
+    "typescript": "^5.7.2"
+  }
+}
