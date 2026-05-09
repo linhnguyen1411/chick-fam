@@ -84,8 +84,8 @@ export function Inventory({ onClose }: { onClose: () => void }): ReactElement {
             <div
               key={i}
               style={isHovered ? slotHoverStyle : slotStyle}
-              onMouseEnter={() => setHoveredSlot(`slot-${i}`)}
-              onMouseLeave={() => setHoveredSlot(null)}
+              onMouseEnter={() => { setHoveredSlot(`slot-${i}`); }}
+              onMouseLeave={() => { setHoveredSlot(null); }}
               onClick={() => item && setSelectedItem(item)}
             >
               {item ? (
@@ -144,12 +144,12 @@ export function Inventory({ onClose }: { onClose: () => void }): ReactElement {
             {selectedItem.effect_description}
           </div>
           <div style={{ marginTop: 12, display: "flex", gap: 8 }}>
-            <button style={pixelBtn()} onClick={() => useItem(selectedItem)}>
+            <button style={pixelBtn()} onClick={() => { useItem(selectedItem); }}>
               USE
             </button>
             <button
               style={pixelBtn("var(--px-border)")}
-              onClick={() => listOnMarket(selectedItem)}
+              onClick={() => { listOnMarket(selectedItem); }}
             >
               SELL
             </button>
@@ -160,7 +160,7 @@ export function Inventory({ onClose }: { onClose: () => void }): ReactElement {
   );
 }
 
-function pixelBtn(borderColor: string = "var(--px-border-dim)"): CSSProperties {
+function pixelBtn(borderColor = "var(--px-border-dim)"): CSSProperties {
   return {
     fontFamily: "var(--px-font)",
     fontSize: "10px",

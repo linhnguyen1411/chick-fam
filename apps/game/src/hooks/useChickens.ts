@@ -1,9 +1,13 @@
 import { useEffect } from "react";
 import { chickenApi } from "../api/chicken.api";
+import { useAuthStore } from "../stores/authStore";
 import { useChickenStore } from "../stores/chickenStore";
 
 export function useChickens(): void {
+  const accessToken = useAuthStore((s) => s.accessToken);
+
   useEffect(() => {
+    if (!accessToken) return;
     let active = true;
     void chickenApi
       .getMyChickens()
@@ -17,6 +21,6 @@ export function useChickens(): void {
     return () => {
       active = false;
     };
-  }, []);
+  }, [accessToken]);
 }
 

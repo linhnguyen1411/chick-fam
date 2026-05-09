@@ -5,6 +5,8 @@ export type EventBusEvents = {
   "missions-update": Mission[];
   "open-inventory": undefined;
   "close-inventory": undefined;
+  "open-notif": undefined;
+  "open-farm-switcher": undefined;
 };
 
 type Listener<T> = (payload: T) => void;

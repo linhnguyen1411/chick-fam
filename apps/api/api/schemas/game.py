@@ -99,7 +99,7 @@ class LivestreamTokenData(BaseModel):
     expires_in_seconds: int
 
 
-class ChickLeaderboardItem(BaseModel):
+class ChickenLeaderboardItem(BaseModel):
     id: str
     nft_token_id: str | None = None
     name: str | None = None

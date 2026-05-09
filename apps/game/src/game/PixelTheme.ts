@@ -1,13 +1,13 @@
 import type Phaser from "phaser";
 
 const fonts = {
-  pixel: "Press Start 2P",
+  pixel: "Be Vietnam Pro",
   mono: "Courier New",
   size: {
-    xs: 8,
-    sm: 10,
-    md: 12,
-    lg: 16,
+    xs: 10,
+    sm: 12,
+    md: 14,
+    lg: 18,
     xl: 24,
   },
 } as const;
@@ -85,13 +85,14 @@ export const PixelTheme = {
   // ── HELPER FUNCTIONS ─────────────────────────────────
 
   // Text style cho Phaser GameObjects.Text
+  // Prefer Be Vietnam Pro for full Vietnamese diacritics.
   textStyle(
     size: keyof (typeof fonts)["size"] = "sm",
     color?: number,
   ): Phaser.Types.GameObjects.Text.TextStyle {
     const c = color ?? PixelTheme.colors.textWhite;
     return {
-      fontFamily: `'Press Start 2P', monospace`,
+      fontFamily: `'Be Vietnam Pro', 'Pixelify Sans', sans-serif`,
       fontSize: `${PixelTheme.fonts.size[size]}px`,
       color: "#" + c.toString(16).padStart(6, "0"),
       resolution: 2,
@@ -146,13 +147,13 @@ export const PixelCSSVars = `
     --px-text-gray:   #8899aa;
     --px-ftk-gold:    #ffd700;
     --px-ftk-bg:      #2a2000;
-    --px-font:        'Press Start 2P', monospace;
-    --px-font-size:   10px;
+    --px-font:        'Be Vietnam Pro', 'Pixelify Sans', sans-serif;
+    --px-font-size:   12px;
     --px-border-w:    2px;
     --px-radius:      0px;
   }
 
-  * { image-rendering: pixelated; }
+  * { image-rendering: auto; }
 
   body {
     background: #0d0d1a;
@@ -177,6 +178,10 @@ export const PixelCSSVars = `
     border: 1px solid var(--px-border-dim);
   }
 
-  canvas { cursor: crosshair; }
+  canvas {
+    cursor: crosshair;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
   button { cursor: pointer; }
 `;

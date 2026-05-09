@@ -9,6 +9,16 @@ export default defineConfig(({ mode }) => {
     plugins: [react()],
     server: {
       port: Number(devPort ?? 5173),
+      hmr: true,
+      watch: {
+        ignored: [
+          "**/.pnpm-store/**",
+          "**/node_modules/**",
+          "**/dist/**",
+          "**/coverage/**",
+          "**/.turbo/**",
+        ],
+      },
       proxy: {
         "/health": {
           target: apiBase ?? "http://localhost:8000",

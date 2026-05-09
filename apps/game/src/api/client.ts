@@ -92,7 +92,6 @@ apiClient.interceptors.response.use(
       }
 
       useAuthStore.getState().clearAuth();
-      window.location.assign("/login");
       return Promise.reject(new Error("Unauthorized"));
     }
 

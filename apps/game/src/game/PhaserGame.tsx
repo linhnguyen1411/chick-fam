@@ -12,6 +12,7 @@ import { NotificationToast } from "../ui/NotificationToast";
 import { GachaUI } from "../ui/GachaUI";
 import { createGameConfig } from "./config";
 import { EventBus } from "./EventBus";
+import { pushToast } from "../stores/toastStore";
 
 export function PhaserGame(): ReactElement {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -32,25 +33,20 @@ export function PhaserGame(): ReactElement {
     };
   }, []);
 
-  // HMR: khi bất kỳ module nào trong src/game/** thay đổi → reload trang.
-  // Phaser không hỗ trợ hot-replace scene; cách an toàn nhất là full reload.
-  useEffect(() => {
-    if (!import.meta.hot) return;
-    const handler = (): void => {
-      window.location.reload();
-    };
-    import.meta.hot.on("vite:afterUpdate", handler);
-    return () => {
-      import.meta.hot?.off("vite:afterUpdate", handler);
-    };
-  }, []);
-
   useEffect(() => {
     const offOpen = EventBus.on("open-inventory", () => setInventoryOpen(true));
     const offClose = EventBus.on("close-inventory", () => setInventoryOpen(false));
+    const offNotif = EventBus.on("open-notif", () =>
+      pushToast({ type: "info", message: "Hộp tin nhắn — sắp ra mắt!" }),
+    );
+    const offFarm = EventBus.on("open-farm-switcher", () =>
+      pushToast({ type: "info", message: "Chuyển cơ sở — sắp ra mắt!" }),
+    );
     return () => {
       offOpen();
       offClose();
+      offNotif();
+      offFarm();
     };
   }, []);
 

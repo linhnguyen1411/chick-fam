@@ -62,8 +62,8 @@ export interface Chicken {
 
 export interface ChickenDetail {
   summary: Chicken;
-  history_30d: Array<Record<string, unknown>>;
-  achievement_badges: Array<Record<string, unknown>>;
+  history_30d: Record<string, unknown>[];
+  achievement_badges: Record<string, unknown>[];
   feeding_schedule: Record<string, unknown> | null;
   blockchain_metadata_url: string | null;
 }

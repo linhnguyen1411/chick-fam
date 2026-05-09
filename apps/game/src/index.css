@@ -7,10 +7,10 @@ body,
 #root {
   margin: 0;
   height: 100%;
-  font-family: "Courier New", "Lucida Console", monospace;
-  background: radial-gradient(circle at top, #2f4b22 0%, #1a2f14 45%, #121b0f 100%);
-  color: #f5fff0;
-  image-rendering: pixelated;
+  font-family: var(--px-font, "Be Vietnam Pro", "Pixelify Sans", sans-serif);
+  background: radial-gradient(circle at top, #314f28 0%, #1b2f18 50%, #101a10 100%);
+  color: #f3ffe8;
+  image-rendering: auto;
 }
 
 body {

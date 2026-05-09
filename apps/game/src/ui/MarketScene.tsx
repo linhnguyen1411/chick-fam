@@ -179,35 +179,35 @@ export function MarketScene(): ReactElement {
         change: -buyFee.total,
         reason: "market_buy",
       });
-      useMarketStore.getState().pushToast(`Mua thanh cong: ${buyTarget.item_name}`);
+      useMarketStore.getState().pushToast(`Mua thành công: ${buyTarget.item_name}`);
       setBuyTarget(null);
       await loadMarket();
       await loadMyListings();
     } catch {
-      useMarketStore.getState().pushToast("Mua that bai");
+      useMarketStore.getState().pushToast("Mua thất bại");
     }
   };
 
   const onCancelListing = async (listingId: string): Promise<void> => {
     try {
       await marketApi.cancelListing(listingId);
-      useMarketStore.getState().pushToast("Da huy listing");
+      useMarketStore.getState().pushToast("Đã hủy listing");
       await loadMarket();
       await loadMyListings();
     } catch {
-      useMarketStore.getState().pushToast("Huy listing that bai");
+      useMarketStore.getState().pushToast("Hủy listing thất bại");
     }
   };
 
   const onCreateListing = async (): Promise<void> => {
     try {
       await marketApi.createListing(newListing);
-      useMarketStore.getState().pushToast("Dang ban thanh cong");
+      useMarketStore.getState().pushToast("Đăng bán thành công");
       setSellOpen(false);
       await loadMarket();
       await loadMyListings();
     } catch {
-      useMarketStore.getState().pushToast("Dang ban that bai");
+      useMarketStore.getState().pushToast("Đăng bán thất bại");
     }
   };
 
@@ -216,14 +216,14 @@ export function MarketScene(): ReactElement {
   return (
     <div style={containerStyle}>
       <aside style={leftColStyle}>
-        <h3 style={sectionTitle}>Filter</h3>
-        <label style={labelStyle}>Category</label>
+        <h3 style={sectionTitle}>Bộ lọc</h3>
+        <label style={labelStyle}>Danh mục</label>
         <div style={chipRow}>
           {[
-            ["all", "Tat ca"],
+            ["all", "Tất cả"],
             ["item", "Item"],
-            ["nft", "NFT Ga"],
-            ["food", "Thuc pham"],
+            ["nft", "NFT Gà"],
+            ["food", "Thực phẩm"],
           ].map(([value, text]) => (
             <button
               key={value}
@@ -235,7 +235,7 @@ export function MarketScene(): ReactElement {
           ))}
         </div>
 
-        <label style={labelStyle}>Rarity</label>
+        <label style={labelStyle}>Độ hiếm</label>
         {(["common", "rare", "legendary"] as RarityFilter[]).map((rarity) => (
           <label key={rarity} style={checkboxRow}>
             <input
@@ -247,7 +247,7 @@ export function MarketScene(): ReactElement {
           </label>
         ))}
 
-        <label style={labelStyle}>Gia FTK ({priceRange.min} - {priceRange.max})</label>
+        <label style={labelStyle}>Giá FTK ({priceRange.min} - {priceRange.max})</label>
         <input
           type="range"
           min={0}
@@ -261,17 +261,17 @@ export function MarketScene(): ReactElement {
           }
         />
 
-        <label style={labelStyle}>Sap xep</label>
+        <label style={labelStyle}>Sắp xếp</label>
         <select value={sortBy} onChange={(e) => setSortBy(e.target.value as SortFilter)} style={selectStyle}>
-          <option value="newest">Moi nhat</option>
-          <option value="price_asc">Gia tang dan</option>
-          <option value="price_desc">Gia giam dan</option>
-          <option value="expiring">Sap het han</option>
+          <option value="newest">Mới nhất</option>
+          <option value="price_asc">Giá tăng dần</option>
+          <option value="price_desc">Giá giảm dần</option>
+          <option value="expiring">Sắp hết hạn</option>
         </select>
       </aside>
 
       <main style={middleColStyle}>
-        <h3 style={sectionTitle}>Listings</h3>
+        <h3 style={sectionTitle}>Danh sách bán</h3>
         <div style={gridStyle}>
           {filteredListings.map((listing) => (
             <article key={listing.id} style={cardStyle}>
@@ -281,8 +281,8 @@ export function MarketScene(): ReactElement {
                 <span style={badgeStyle}>{listing.rarity ?? "unknown"}</span>
                 <span>{listing.price_ftk.toFixed(2)} FTK</span>
                 <span>{Math.round(listing.price_ftk * VND_PER_FTK).toLocaleString("vi-VN")} VND</span>
-                <span>Seller: {listing.seller.user_id ?? "Anonymous"}</span>
-                <span>Con lai: {listing.quantity}</span>
+                <span>Người bán: {listing.seller.user_id ?? "Ẩn danh"}</span>
+                <span>Còn lại: {listing.quantity}</span>
               </div>
               <div style={hoverActionsStyle}>
                 <button style={ctaButton} onClick={() => setBuyTarget(listing)}>
@@ -294,19 +294,19 @@ export function MarketScene(): ReactElement {
         </div>
         <div style={paginationRow}>
           <button style={smallButton} onClick={() => setPage((p) => Math.max(1, p - 1))}>
-            Prev
+            Trước
           </button>
-          <span>Page {page}</span>
+          <span>Trang {page}</span>
           <button style={smallButton} onClick={() => setPage((p) => p + 1)}>
-            Next
+            Sau
           </button>
         </div>
       </main>
 
       <aside style={rightColStyle}>
-        <h3 style={sectionTitle}>My Listings</h3>
+        <h3 style={sectionTitle}>Tin đăng của tôi</h3>
         <button style={ctaButton} onClick={() => void onOpenSell()}>
-          Dang ban moi
+          Đăng bán mới
         </button>
         <div style={{ marginTop: 10, display: "grid", gap: 8 }}>
           {myListings.map((listing) => (
@@ -316,7 +316,7 @@ export function MarketScene(): ReactElement {
                 <div>{listing.price_ftk.toFixed(2)} FTK</div>
               </div>
               <button style={smallButton} onClick={() => void onCancelListing(listing.id)}>
-                Huy
+                Hủy
               </button>
             </div>
           ))}
@@ -324,28 +324,28 @@ export function MarketScene(): ReactElement {
       </aside>
 
       {buyTarget && buyFee ? (
-        <Modal title="Xac nhan mua" onClose={() => setBuyTarget(null)}>
-          <p>Item: {buyTarget.item_name}</p>
-          <p>Gia: {buyFee.total.toFixed(2)} FTK</p>
-          <p>So du hien tai: {ftkBalance.toFixed(2)} FTK</p>
-          <p>So du sau mua: {buyFee.after.toFixed(2)} FTK</p>
-          <p>Fee 2.5%: {buyFee.fee.toFixed(2)} FTK</p>
-          <p>- Dot (1.5%): {buyFee.burn.toFixed(2)} FTK</p>
-          <p>- Quy phat trien (1%): {buyFee.dev.toFixed(2)} FTK</p>
+        <Modal title="Xác nhận mua" onClose={() => setBuyTarget(null)}>
+          <p>Vật phẩm: {buyTarget.item_name}</p>
+          <p>Giá: {buyFee.total.toFixed(2)} FTK</p>
+          <p>Số dư hiện tại: {ftkBalance.toFixed(2)} FTK</p>
+          <p>Số dư sau mua: {buyFee.after.toFixed(2)} FTK</p>
+          <p>Phí 2.5%: {buyFee.fee.toFixed(2)} FTK</p>
+          <p>- Đốt (1.5%): {buyFee.burn.toFixed(2)} FTK</p>
+          <p>- Quỹ phát triển (1%): {buyFee.dev.toFixed(2)} FTK</p>
           <div style={buttonRow}>
             <button style={ctaButton} onClick={() => void onBuyConfirm()}>
-              Xac nhan
+              Xác nhận
             </button>
             <button style={smallButton} onClick={() => setBuyTarget(null)}>
-              Dong
+              Đóng
             </button>
           </div>
         </Modal>
       ) : null}
 
       {sellOpen ? (
-        <Modal title="Dang ban item" onClose={() => setSellOpen(false)}>
-          <label style={labelStyle}>Chon item</label>
+        <Modal title="Đăng bán vật phẩm" onClose={() => setSellOpen(false)}>
+          <label style={labelStyle}>Chọn vật phẩm</label>
           <select
             style={selectStyle}
             value={newListing.item_def_id}
@@ -358,7 +358,7 @@ export function MarketScene(): ReactElement {
             ))}
           </select>
 
-          <label style={labelStyle}>Gia FTK (goi y theo thi truong)</label>
+          <label style={labelStyle}>Giá FTK (gợi ý theo thị trường)</label>
           <input
             style={inputStyle}
             type="number"
@@ -366,12 +366,12 @@ export function MarketScene(): ReactElement {
             onChange={(e) => setNewListing((s) => ({ ...s, price_ftk: Number(e.target.value) }))}
           />
 
-          <label style={labelStyle}>Thoi han</label>
+          <label style={labelStyle}>Thời hạn</label>
           <div style={chipRow}>
             {[
-              [24, "1 ngay"],
-              [72, "3 ngay"],
-              [168, "7 ngay"],
+              [24, "1 ngày"],
+              [72, "3 ngày"],
+              [168, "7 ngày"],
             ].map(([hours, text]) => (
               <button
                 key={hours}
@@ -383,7 +383,7 @@ export function MarketScene(): ReactElement {
             ))}
           </div>
 
-          <label style={labelStyle}>Chart gia 30 ngay</label>
+          <label style={labelStyle}>Biểu đồ giá 30 ngày</label>
           <div style={chartStyle}>
             {(priceHistory.length > 0 ? priceHistory : fakeChart()).slice(-20).map((p, idx) => (
               <div
@@ -400,10 +400,10 @@ export function MarketScene(): ReactElement {
 
           <div style={buttonRow}>
             <button style={ctaButton} onClick={() => void onCreateListing()}>
-              Dang ban
+              Đăng bán
             </button>
             <button style={smallButton} onClick={() => setSellOpen(false)}>
-              Dong
+              Đóng
             </button>
           </div>
         </Modal>

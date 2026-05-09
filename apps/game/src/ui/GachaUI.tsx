@@ -8,10 +8,10 @@ import { useWalletStore } from "../stores/walletStore";
 type TabType = "common" | "premium" | "legendary";
 
 const TAB_CONFIG: Record<TabType, { label: string; cost: number; rarityText: string }> = {
-  common: { label: "Thuong", cost: 50, rarityText: "Common 60% | Uncommon 28% | Rare 10% | Ultra 2%" },
-  premium: { label: "Cao cap", cost: 200, rarityText: "Common 40% | Rare 35% | Very Rare 20% | Legendary 5%" },
+  common: { label: "Thường", cost: 50, rarityText: "Common 60% | Uncommon 28% | Rare 10% | Ultra 2%" },
+  premium: { label: "Cao cấp", cost: 200, rarityText: "Common 40% | Rare 35% | Very Rare 20% | Legendary 5%" },
   legendary: {
-    label: "Huyen thoai",
+    label: "Huyền thoại",
     cost: 1000,
     rarityText: "Rare 50% | Very Rare 35% | Legendary 13% | Unique 2%",
   },
@@ -58,7 +58,7 @@ export function GachaUI(): ReactElement {
     if (loading) return;
     const cost = quantity === 10 ? costX10 : costX1;
     if (ftkBalance < cost) {
-      useMarketStore.getState().pushToast("Khong du FTK de quay");
+      useMarketStore.getState().pushToast("Không đủ FTK để quay");
       return;
     }
     setLoading(true);
@@ -81,16 +81,16 @@ export function GachaUI(): ReactElement {
       const pity = await gachaApi.getPityCounter();
       setPityCounter(Math.max(0, 50 - pity.pulls_since_last_rare));
     } catch {
-      useMarketStore.getState().pushToast("Quay gacha that bai");
+      useMarketStore.getState().pushToast("Quay gacha thất bại");
     } finally {
       setLoading(false);
     }
   };
 
   const resultSummary = useMemo(() => {
-    if (lastResults.length === 0) return "Chua co ket qua";
+    if (lastResults.length === 0) return "Chưa có kết quả";
     const legendary = lastResults.filter((r) => /legendary|unique/i.test(r.rarity)).length;
-    return `Nhan ${lastResults.length} vat pham (${legendary} legendary/unique)`;
+    return `Nhận ${lastResults.length} vật phẩm (${legendary} legendary/unique)`;
   }, [lastResults]);
 
   if (activeScene !== "GachaScene") return <></>;
@@ -117,26 +117,26 @@ export function GachaUI(): ReactElement {
       </div>
 
       {showRarity ? <p style={minorText}>{current.rarityText}</p> : null}
-      <p style={minorText}>Pity counter: Sau {pityCounter} lan se dam bao Rare</p>
-      <p style={minorText}>FTK hien tai: {ftkBalance.toFixed(0)}</p>
-      {insufficient ? <p style={warnText}>Khong du FTK</p> : null}
+      <p style={minorText}>Pity counter: Sau {pityCounter} lần sẽ đảm bảo Rare</p>
+      <p style={minorText}>FTK hiện tại: {ftkBalance.toFixed(0)}</p>
+      {insufficient ? <p style={warnText}>Không đủ FTK</p> : null}
 
       <div style={buttonRow}>
         <button style={ctaStyle} disabled={loading} onClick={() => void pull(1)}>
-          Keo x1 ({costX1})
+          Kéo x1 ({costX1})
         </button>
         <button style={ctaStyle} disabled={loading} onClick={() => void pull(10)}>
-          Keo x10 ({costX10})
+          Kéo x10 ({costX10})
         </button>
       </div>
 
       <p style={minorText}>{resultSummary}</p>
       <div style={buttonRow}>
-        <button style={secondaryButton} onClick={() => useMarketStore.getState().pushToast("Nhan tat ca")}>
-          Nhan tat ca
+        <button style={secondaryButton} onClick={() => useMarketStore.getState().pushToast("Nhận tất cả")}>
+          Nhận tất cả
         </button>
         <button style={secondaryButton} onClick={() => void pull(1)}>
-          Keo tiep
+          Kéo tiếp
         </button>
       </div>
     </section>

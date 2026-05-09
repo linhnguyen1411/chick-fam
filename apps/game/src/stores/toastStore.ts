@@ -2,17 +2,17 @@ import { create } from "zustand";
 
 export type ToastType = "success" | "error" | "info" | "warning";
 
-export type Toast = {
+export interface Toast {
   id: string;
   type: ToastType;
   message: string;
-};
+}
 
-type ToastState = {
+interface ToastState {
   toasts: Toast[];
   pushToast: (toast: Omit<Toast, "id">) => void;
   removeToast: (id: string) => void;
-};
+}
 
 const AUTO_DISMISS_MS = 4000;
 
@@ -28,13 +28,13 @@ export const useToastStore = create<ToastState>((set, get) => ({
     const id = nextId();
     set((state) => ({ toasts: [...state.toasts, { ...toast, id }] }));
     if (typeof window !== "undefined") {
-      window.setTimeout(() => get().removeToast(id), AUTO_DISMISS_MS);
+      window.setTimeout(() => { get().removeToast(id); }, AUTO_DISMISS_MS);
     }
   },
   removeToast: (id) =>
-    set((state) => ({
+    { set((state) => ({
       toasts: state.toasts.filter((t) => t.id !== id),
-    })),
+    })); },
 }));
 
 export function pushToast(toast: Omit<Toast, "id">): void {

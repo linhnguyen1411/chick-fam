@@ -169,7 +169,7 @@ export class GachaScene extends Phaser.Scene {
     });
 
     // 4 + 5) legendary extra burst and action hints
-    const actionText = this.add.text(460, 648, "Nhan tat ca | Keo tiep", {
+    const actionText = this.add.text(460, 648, "Nhận tất cả | Kéo tiếp", {
       fontSize: "18px",
       color: "#fff2ba",
     });

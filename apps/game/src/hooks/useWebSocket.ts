@@ -5,16 +5,16 @@ import { useMarketStore } from "../stores/marketStore";
 import { useMissionStore } from "../stores/missionStore";
 import { useWalletStore } from "../stores/walletStore";
 
-type WsIncomingEvent = {
+interface WsIncomingEvent {
   type?: string;
   data?: Record<string, unknown>;
-};
+}
 
-type UseWebSocketResult = {
+interface UseWebSocketResult {
   isConnected: boolean;
   lastEvent: WsIncomingEvent | null;
   sendMessage: (payload: Record<string, unknown>) => void;
-};
+}
 
 const HEARTBEAT_MS = 30_000;
 const BACKOFF_START_MS = 1_000;
@@ -50,7 +50,7 @@ export function useWebSocket(): UseWebSocketResult {
 
   const sendMessage = useCallback((payload: Record<string, unknown>) => {
     const socket = wsRef.current;
-    if (!socket || socket.readyState !== WebSocket.OPEN) return;
+    if (socket?.readyState !== WebSocket.OPEN) return;
     socket.send(JSON.stringify(payload));
   }, []);
 
